@@ -11,7 +11,6 @@ public class UserInterface
     {
         while (true)
         {
-            _index = _diaryRecords.Count;
             Console.Clear();
             Console.WriteLine("--------------------------------------------------------");
             ShowMenu();
@@ -99,8 +98,13 @@ public class UserInterface
         Console.WriteLine("--------------------------------------------------------");
         
         Console.Write("Pro odstraneni tohoto zaznamu stiskni \"a\", pro zruseni jiny znak.");
+        
         if (Console.ReadKey(true).KeyChar == 'a')
+        {
             _diaryRecords.RemoveAt(_index);
+            if (_index - 1 >= 0)
+                _index = _diaryRecords.Count - 1;
+        }
     }
     
     private static bool TryParseDate(string? input, out DateTime date)
